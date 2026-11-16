@@ -109,7 +109,40 @@ export default function Works() {
           </div>
         </div>
 
+
+<Link
+  href="/works/anzu-knit-studio"
+  className="block bg-white border border-[#E8DED4] rounded-xl overflow-hidden hover:-translate-y-2 hover:shadow-xl transition duration-300"
+>
+  <div className="relative h-64">
+    <Image
+      src="/images/anzu-knit-desktop.png"
+      alt="ANZU KNIT STUDIOのLPデザイン"
+      fill
+      className="object-cover object-top"
+    />
+  </div>
+
+  <div className="p-6">
+    <p className="text-xs text-[#7A5A3A] mb-2">
+      LPデザイン・自主制作
+    </p>
+
+    <h3 className="text-2xl mb-4">
+      ANZU KNIT STUDIO
+    </h3>
+
+    <p className="text-gray-600 leading-7">
+      架空の猫用品ブランドを想定した
+      ハンドメイドショップのLPデザイン。
+      FigmaでPC・スマホ版を制作しました。
+    </p>
+  </div>
+</Link>
+
+
       </div>
     </section>
+    
   );
 }
