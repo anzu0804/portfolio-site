@@ -25,7 +25,7 @@ export default function Works() {
 >
           <div className="relative h-64">
             <Image
-            src="/images/exchange-banner.jpg"
+            src="/images/thumbnail-exchange.png"
             alt="Webデザイナー交流会バナー"
             fill
             className="object-cover"
@@ -54,7 +54,7 @@ export default function Works() {
 >
    <div className="relative h-64">
             <Image
-            src="/images/portforio.jpg"
+            src="/images/thumbnail-portfolio.png"
             alt="ANZU Portfolioのサイトデザイン"
             fill
             className="object-cover"
@@ -116,10 +116,10 @@ export default function Works() {
 >
   <div className="relative h-64">
     <Image
-      src="/images/anzu-knit-desktop.png"
+      src="/images/thumbnail-anzu-knit.png"
       alt="ANZU KNIT STUDIOのLPデザイン"
       fill
-      className="object-cover object-top"
+      className="object-cover"
     />
   </div>
 
