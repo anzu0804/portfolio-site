@@ -144,6 +144,27 @@ export default function Works() {
 </Link>
 
 
+        <Link
+          href="/works/night-cafe-instagram"
+          className="block overflow-hidden rounded-xl border border-[#E8DED4] bg-white text-[#171717] transition duration-300 hover:-translate-y-2 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4"
+        >
+          <div className="relative h-64 bg-[#201a15]">
+            <Image
+              src="/images/thumbnail-night-cafe.webp"
+              alt=""
+              loading="eager"
+              fill
+              sizes="(min-width: 1280px) 560px, (min-width: 768px) calc(50vw - 80px), calc(100vw - 48px)"
+              className="object-contain"
+            />
+          </div>
+          <div className="p-6">
+            <p className="mb-2 text-xs text-[#7A5A3A]">バナーデザイン</p>
+            <h3 className="mb-4 text-2xl">夜カフェ Instagram投稿バナー</h3>
+            <p className="leading-7 text-gray-600">仕事帰りに立ち寄りたくなる夜カフェのInstagram投稿バナー。クラウドワークスのテスト制作です。</p>
+          </div>
+        </Link>
+
       </div>
     </section>
 
