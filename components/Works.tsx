@@ -5,11 +5,13 @@ export default function Works() {
   return (
     <section
       id="works"
-      className="max-w-7xl mx-auto px-6 md:px-16 py-32"
+      className="max-w-7xl mx-auto px-6 py-32 md:px-16"
     >
-      <p className="text-[#7A5A3A] dark:text-[#C8B299] tracking-[0.3em] text-sm mb-4">
-        WORKS
-      </p>
+
+<p className="text-[#7A5A3A] dark:text-[#C8B299] tracking-[0.3em] text-sm mb-4">
+  WORKS
+</p>
+
 
       <h2 className="text-4xl sm:text-6xl mb-16">
         制作実績
@@ -19,11 +21,11 @@ export default function Works() {
 
         <Link
   href="/works/exchange-banner"
-  className="block bg-white text-[#171717] border border-[#E8DED4] rounded-xl overflow-hidden hover:-translate-y-2 hover:shadow-xl transition duration-300 cursor-pointer"
+  className="block bg-white text-[#171717] border border-[#E8DED4] rounded-xl overflow-hidden hover:-translate-y-2 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 transition duration-300 cursor-pointer"
 >
           <div className="relative h-64">
             <Image
-            src="/images/exchange-banner.jpg"
+            src="/images/thumbnail-exchange.png"
             alt=""
             fill
             sizes="(min-width: 1280px) 560px, (min-width: 768px) calc(50vw - 80px), calc(100vw - 48px)"
@@ -49,11 +51,11 @@ export default function Works() {
 
 <Link
   href="/works/portfolio-site"
-  className="block bg-white text-[#171717] hover:-translate-y-2 hover:shadow-xl transition duration-300 cursor-pointer"
+  className="block bg-white text-[#171717] border border-[#E8DED4] rounded-xl overflow-hidden hover:-translate-y-2 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 transition duration-300 cursor-pointer"
 >
    <div className="relative h-64">
             <Image
-            src="/images/portforio.jpg"
+            src="/images/thumbnail-portfolio.png"
             alt=""
             fill
             sizes="(min-width: 1280px) 560px, (min-width: 768px) calc(50vw - 80px), calc(100vw - 48px)"
@@ -71,7 +73,19 @@ export default function Works() {
 </Link>
 
         <div className="bg-white text-[#171717]">
-          <div className="h-64 bg-gray-200"></div>
+
+<div className="h-64 bg-[#F0E5D8] flex flex-col items-center justify-center gap-3">
+  <span className="text-4xl text-[#9A7654]" aria-hidden="true">
+    ✦
+  </span>
+  <p className="text-sm tracking-widest text-[#7A5A3A]">
+    IN DEVELOPMENT
+  </p>
+  <p className="text-xs text-[#7A5A3A]">
+    制作画像は準備中
+  </p>
+</div>
+
 
           <div className="p-6">
             <p className="text-xs text-[#7A5A3A] mb-2">
@@ -82,33 +96,56 @@ export default function Works() {
               シフト作成システム
             </h3>
 
-            <p className="text-gray-600">
-              看護師向けシフト作成システムの
-              UIデザイン。
-            </p>
+
+<span className="inline-block mb-4 rounded-full bg-[#F0E5D8] px-3 py-1 text-xs font-medium text-[#7A5A3A]">
+  開発中
+</span>
+
+
+<p className="text-gray-600 leading-7">
+  病棟の勤務表作成を効率化するためのWebアプリ。<br />
+  スタッフ管理や勤務条件の設定などを備えた
+  シフト自動作成システムを開発中です。
+</p>
+
           </div>
         </div>
 
-        <div className="bg-white text-[#171717]">
-          <div className="h-64 bg-gray-200"></div>
 
-          <div className="p-6">
-            <p className="text-xs text-[#7A5A3A] mb-2">
-              SNSデザイン
-            </p>
+<Link
+  href="/works/anzu-knit-studio"
+  className="block bg-white text-[#171717] border border-[#E8DED4] rounded-xl overflow-hidden hover:-translate-y-2 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 transition duration-300"
+>
+  <div className="relative h-64">
+    <Image
+      src="/images/thumbnail-anzu-knit.png"
+      alt=""
+      fill
+      sizes="(min-width: 1280px) 560px, (min-width: 768px) calc(50vw - 80px), calc(100vw - 48px)"
+      className="object-cover"
+    />
+  </div>
 
-            <h3 className="text-2xl mb-4">
-              自己紹介バナー
-            </h3>
+  <div className="p-6">
+    <p className="text-xs text-[#7A5A3A] mb-2">
+      LPデザイン・自主制作
+    </p>
 
-            <p className="text-gray-600">
-              ポートフォリオ・SNS用の
-              自己紹介バナー。
-            </p>
-          </div>
-        </div>
+    <h3 className="text-2xl mb-4">
+      ANZU KNIT STUDIO
+    </h3>
+
+    <p className="text-gray-600 leading-7">
+      架空の猫用品ブランドを想定した
+      ハンドメイドショップのLPデザイン。
+      FigmaでPC・スマホ版を制作しました。
+    </p>
+  </div>
+</Link>
+
 
       </div>
     </section>
+
   );
 }

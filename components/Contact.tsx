@@ -6,7 +6,6 @@ export default function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [notice, setNotice] = useState("");
   const pending = useRef(false);
-  const lastAttempt = useRef<{ body: string; id: string } | null>(null);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -14,12 +13,6 @@ export default function Contact() {
 
     const form = event.currentTarget;
     const fields = new FormData(form);
-    const body = JSON.stringify({
-      name: String(fields.get("name") ?? "").trim(),
-      email: String(fields.get("email") ?? "").trim(),
-      message: String(fields.get("message") ?? "").trim(),
-      website: fields.get("website"),
-    });
 
     pending.current = true;
     setStatus("sending");
@@ -27,27 +20,14 @@ export default function Contact() {
     const fallback = "送信を確認できませんでした。時間をおいて再度お試しください。";
 
     try {
-      if (lastAttempt.current?.body !== body) {
-        lastAttempt.current = { body, id: crypto.randomUUID() };
-      }
-      const response = await fetch("/api/contact", {
+      const response = await fetch(form.action, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Idempotency-Key": lastAttempt.current.id,
-        },
-        body,
+        headers: { Accept: "application/json" },
+        body: fields,
       });
-      const result = await response.json();
-
-      if (!response.ok || result?.ok !== true) {
-        setStatus("error");
-        setNotice(typeof result?.message === "string" ? result.message : fallback);
-        return;
-      }
+      if (!response.ok) throw new Error("Formspree rejected the submission");
 
       form.reset();
-      lastAttempt.current = null;
       setStatus("success");
       setNotice("お問い合わせを受け付けました。ありがとうございます。");
     } catch {
@@ -59,10 +39,10 @@ export default function Contact() {
   }
 
   return (
-    <section 
+    <section
         id="contact"
         className="max-w-7xl mx-auto px-6 md:px-16 py-32">
-      
+
       <div className="grid md:grid-cols-2 gap-20">
 
         <div>
@@ -102,7 +82,7 @@ export default function Contact() {
           </div>
         </div>
 
-        <form action="/api/contact" method="post" onSubmit={submit} className="space-y-4">
+        <form action="https://formspree.io/f/xoeezbab" method="post" onSubmit={submit} className="space-y-4">
           <fieldset disabled={status === "sending"} className="min-w-0 space-y-8">
             <div>
               <label htmlFor="contact-name" className="block mb-2">
@@ -115,7 +95,7 @@ export default function Contact() {
                 autoComplete="name"
                 required
                 maxLength={100}
-                className="w-full border-b p-3 outline-none"
+                className="w-full border-b p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7A5A3A] dark:focus-visible:outline-[#C8B299]"
               />
             </div>
 
@@ -130,7 +110,7 @@ export default function Contact() {
                 autoComplete="email"
                 required
                 maxLength={254}
-                className="w-full border-b p-3 outline-none"
+                className="w-full border-b p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7A5A3A] dark:focus-visible:outline-[#C8B299]"
               />
             </div>
 
@@ -142,16 +122,17 @@ export default function Contact() {
                 id="contact-message"
                 name="message"
                 required
+                minLength={10}
                 maxLength={5000}
                 rows={5}
-                className="w-full border-b p-3 outline-none resize-none"
+                className="w-full border-b p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7A5A3A] dark:focus-visible:outline-[#C8B299] resize-none"
               />
             </div>
 
             <div hidden>
               <label>
                 この項目は空欄にしてください
-                <input type="text" name="website" autoComplete="off" tabIndex={-1} />
+                <input type="text" name="_gotcha" autoComplete="off" tabIndex={-1} />
               </label>
             </div>
 

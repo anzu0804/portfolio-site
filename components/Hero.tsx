@@ -3,16 +3,16 @@ import Image from "next/image";
 export default function Hero() {
   return (
     <section id="top"
-             className="max-w-7xl mx-auto px-6 py-32 md:px-16">
-                
-      <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+             className="max-w-7xl mx-auto px-5 pt-28 pb-16 md:px-16 md:py-32">
+
+      <div className="grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
 
         <div>
           <p className="text-[#7A5A3A] dark:text-[#C8B299] tracking-[0.3em] text-sm mb-8">
             WEB DESIGNER
           </p>
 
-          <h1 className="text-3xl min-[375px]:text-4xl leading-tight sm:text-6xl mb-10 font-serif">
+          <h1 className="font-serif text-3xl leading-tight sm:text-4xl lg:text-5xl xl:text-6xl mb-8 md:mb-10">
             伝わるデザインで、
             <br />
             人と想いをつなぐ。
@@ -28,7 +28,7 @@ export default function Hero() {
 
           <a
             href="#works"
-            className="inline-block bg-[#6F5039] text-white px-8 py-8 sm:px-16 hover:bg-[#76563D] hover:-translate-y-1 transition duration-300"
+            className="inline-block bg-[#6F5039] text-white px-8 py-4 hover:bg-[#76563D] hover:-translate-y-1 transition duration-300"
           >
             制作実績を見る →
           </a>
@@ -40,7 +40,7 @@ export default function Hero() {
               src="/images/profile.jpg"
               alt="猫を抱くANZUのプロフィールイラスト"
               fill
-              sizes="(min-width: 1280px) 500px, (min-width: 768px) calc(50vw - 104px), calc(100vw - 48px)"
+              sizes="(min-width: 1280px) 500px, (min-width: 1024px) calc(50vw - 104px), (min-width: 540px) 500px, calc(100vw - 40px)"
               loading="eager"
               fetchPriority="high"
               className="object-cover"

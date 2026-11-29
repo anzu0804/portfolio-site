@@ -1,18 +1,66 @@
-export default function Header() {
-  return (
-    <header className="fixed top-0 left-0 w-full z-50 bg-[#F7F4F2] text-[#171717] border-b border-[#E8DED4] px-4 py-3 md:px-8 lg:px-16 lg:py-8">
-      <div className="max-w-7xl mx-auto flex flex-col items-center justify-between gap-2 sm:flex-row">
+"use client";
 
-        <a href="#top" className="text-3xl font-serif text-[#7A5A3A] lg:text-5xl">
+import { useRef, useState } from "react";
+
+const links = [
+  { label: "About", href: "#about" },
+  { label: "Works", href: "#works" },
+  { label: "Skills", href: "#skills" },
+  { label: "Contact", href: "#contact" },
+];
+
+const linkClass = "hover:text-[#7A5A3A] hover:underline focus-visible:underline";
+
+export default function Header() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  return (
+    <header
+      className="fixed inset-x-0 top-0 z-50 border-b border-[#E8DED4] bg-[#F7F4F2] px-5 py-4 text-[#171717] md:px-16 md:py-8"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && isMenuOpen) {
+          setIsMenuOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
+    >
+      <div className="mx-auto flex max-w-7xl items-center justify-between">
+        <a href="#top" onClick={() => setIsMenuOpen(false)} className="font-serif text-3xl text-[#7A5A3A] md:text-5xl">
           ANZU
         </a>
-
-        <nav aria-label="メイン">
-          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm tracking-wider lg:gap-x-12">
-            <li><a href="#about" className="hover:text-[#7A5A3A] hover:underline focus-visible:underline transition-colors duration-300">About</a></li>
-            <li><a href="#works" className="hover:text-[#7A5A3A] hover:underline focus-visible:underline transition-colors duration-300">Works</a></li>
-            <li><a href="#skills" className="hover:text-[#7A5A3A] hover:underline focus-visible:underline transition-colors duration-300">Skills</a></li>
-            <li><a href="#contact" className="hover:text-[#7A5A3A] hover:underline focus-visible:underline transition-colors duration-300">Contact</a></li>
+        <button
+          ref={menuButton}
+          type="button"
+          onClick={() => setIsMenuOpen((open) => !open)}
+          aria-label={isMenuOpen ? "メニューを閉じる" : "メニューを開く"}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-navigation"
+          className="min-h-11 min-w-11 text-3xl text-[#7A5A3A] md:hidden"
+        >
+          <span aria-hidden="true">{isMenuOpen ? "×" : "☰"}</span>
+        </button>
+        <nav className="hidden md:block" aria-label="メインナビゲーション">
+          <ul className="flex gap-8 text-sm tracking-wider lg:gap-12">
+            {links.map(({ label, href }) => (
+              <li key={href}><a href={href} className={linkClass}>{label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <nav
+          id="mobile-navigation"
+          hidden={!isMenuOpen}
+          aria-label="スマホ用ナビゲーション"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-b border-[#E8DED4] bg-[#F7F4F2] shadow-md md:hidden"
+        >
+          <ul className="flex flex-col items-center gap-2 py-5">
+            {links.map(({ label, href }) => (
+              <li key={href}>
+                <a href={href} onClick={() => setIsMenuOpen(false)} className={`block px-5 py-3 ${linkClass}`}>
+                  {label}
+                </a>
+              </li>
+            ))}
           </ul>
         </nav>
       </div>

@@ -7,7 +7,7 @@ export default function About() {
       <div className="grid md:grid-cols-2 gap-12 lg:gap-24">
 
         <div>
-          <p className="text-5xl text-[#9A7654] tracking-widest mb-8">
+          <p className="text-5xl text-[#7A5A3A] dark:text-[#C8B299] tracking-widest mb-8">
             ANZU
           </p>
 
@@ -46,17 +46,17 @@ export default function About() {
         </div>
 
         <div>
-          <h3 className="text-3xl text-[#9A7654] mb-10">
+          <h3 className="text-3xl text-[#7A5A3A] dark:text-[#C8B299] mb-10">
             経歴
           </h3>
 
           <div className="space-y-8 text-gray-600 dark:text-gray-300">
             <p>2022　インフラエンジニアとしてIT業界へ従事</p>
-            <p>202　SHElikesにてWebデザイン学習開始</p>
+            <p>2026　SHElikesにてWebデザイン学習開始</p>
             <p>2026　ポートフォリオ制作および自主制作を開始</p>
           </div>
 
-          <h3 className="text-3xl text-[#9A7654] mt-20 mb-10">
+          <h3 className="text-3xl text-[#7A5A3A] dark:text-[#C8B299] mt-20 mb-10">
             Webデザインを始めたきっかけ
           </h3>
 
