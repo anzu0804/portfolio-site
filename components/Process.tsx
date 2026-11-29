@@ -23,12 +23,12 @@ export default function Process() {
   ];
 
   return (
-    <section className="max-w-7xl mx-auto px-16 py-32">
-      <p className="text-[#C8B299] tracking-[0.3em] text-sm mb-4">
+    <section className="max-w-7xl mx-auto px-6 md:px-16 py-32">
+      <p className="text-[#7A5A3A] dark:text-[#C8B299] tracking-[0.3em] text-sm mb-4">
         PROCESS
       </p>
 
-      <h2 className="text-6xl mb-20">
+      <h2 className="text-4xl sm:text-6xl mb-20">
         制作の流れ
       </h2>
 
@@ -38,7 +38,7 @@ export default function Process() {
             key={step.no}
             className="p-10 border-r last:border-r-0 border-[#E5DED7]"
           >
-            <p className="text-5xl text-[#D8C4B0] mb-6">
+            <p className="text-5xl text-[#7A5A3A] dark:text-[#D8C4B0] mb-6">
               {step.no}
             </p>
 
@@ -46,7 +46,7 @@ export default function Process() {
               {step.title}
             </h3>
 
-            <p className="text-gray-600 leading-8">
+            <p className="text-gray-600 dark:text-gray-300 leading-8">
               {step.text}
             </p>
           </div>

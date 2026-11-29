@@ -1,20 +1,27 @@
 import Link from "next/link";
+import { pageMetadata, siteName, siteUrl } from "../../site-metadata";
+
+export const metadata = pageMetadata(
+  `ポートフォリオサイト制作 | ${siteName}`,
+  "ANZU自身のポートフォリオサイト制作事例。デザインカンプの作成からNext.js・TypeScriptでの実装、Vercelでの公開までを紹介します。",
+  "/works/portfolio-site",
+);
 
 export default function PortfolioSitePage() {
   return (
-    <main className="bg-[#F7F4F2] min-h-screen px-16 py-24">
+    <main className="bg-[#F7F4F2] text-[#171717] min-h-screen px-6 py-12 md:px-16 md:py-24">
       <div className="max-w-5xl mx-auto">
-        <Link href="/" className="text-[#9A7654]">
-          ← TOPへ戻る
+        <Link href="/#works" className="text-[#7A5A3A]">
+          ← 制作実績へ戻る
         </Link>
 
-        <p className="text-[#C8B299] tracking-[0.3em] text-sm mt-16 mb-4">
+        <p className="text-[#7A5A3A] tracking-[0.3em] text-sm mt-16 mb-4">
           WORKS
         </p>
 
-        <h1 className="text-6xl mb-10">ANZU Portfolio Site</h1>
+        <h1 className="text-4xl leading-tight sm:text-6xl mb-10">ANZU Portfolio Site</h1>
 
-        <div className="bg-white p-12 mb-16">
+        <div className="bg-white p-6 sm:p-12 mb-16">
           <p className="text-gray-700 leading-9">
             Webデザイン学習の成果と、インフラエンジニアとしての経験を伝えるために制作したポートフォリオサイトです。
             デザインカンプ作成からNext.jsでの実装、GitHub管理、Vercel公開まで一連の流れを行いました。
@@ -79,9 +86,9 @@ export default function PortfolioSitePage() {
           <div>
             <h2 className="text-2xl text-[#9A7654] mb-4">URL</h2>
             <a
-              href="https://portfolio-site-psi-lac.vercel.app/"
+              href={siteUrl}
               target="_blank"
-              className="text-[#9A7654] underline"
+              className="text-[#7A5A3A] underline"
             >
               公開サイトを見る
             </a>

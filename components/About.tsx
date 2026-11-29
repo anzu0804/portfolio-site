@@ -2,16 +2,16 @@ export default function About() {
   return (
     <section
       id="about"
-      className="max-w-7xl mx-auto px-16 py-32"
+      className="max-w-7xl mx-auto px-6 md:px-16 py-32"
     >
-      <div className="grid md:grid-cols-2 gap-24">
+      <div className="grid md:grid-cols-2 gap-12 lg:gap-24">
 
         <div>
-          <h2 className="text-5xl text-[#9A7654] tracking-widest mb-8">
+          <p className="text-5xl text-[#9A7654] tracking-widest mb-8">
             ANZU
-          </h2>
+          </p>
 
-          <div className="border border-[#E6D8CC] w-fit px-10 py-6 mb-16">
+          <div className="border border-[#E6D8CC] w-fit max-w-full px-6 sm:px-10 py-6 mb-16">
             <p className="tracking-[0.2em]">
               Infrastructure Engineer
             </p>
@@ -23,15 +23,15 @@ export default function About() {
             </p>
           </div>
 
-          <p className="text-[#C8B299] tracking-[0.3em] text-sm mb-4">
+          <p className="text-[#7A5A3A] dark:text-[#C8B299] tracking-[0.3em] text-sm mb-4">
             ABOUT
           </p>
 
-          <h3 className="text-6xl mb-10">
+          <h2 className="text-4xl sm:text-6xl mb-10">
             わたしについて
-          </h3>
+          </h2>
 
-          <p className="text-gray-600 leading-10">
+          <p className="text-gray-600 dark:text-gray-300 leading-10">
             フリーランスのインフラエンジニアとして働きながら、
             Webデザインを学んでいます。
             <br />
@@ -50,7 +50,7 @@ export default function About() {
             経歴
           </h3>
 
-          <div className="space-y-8 text-gray-600">
+          <div className="space-y-8 text-gray-600 dark:text-gray-300">
             <p>2022　インフラエンジニアとしてIT業界へ従事</p>
             <p>202　SHElikesにてWebデザイン学習開始</p>
             <p>2026　ポートフォリオ制作および自主制作を開始</p>
@@ -60,7 +60,7 @@ export default function About() {
             Webデザインを始めたきっかけ
           </h3>
 
-          <p className="text-gray-600 leading-10">
+          <p className="text-gray-600 dark:text-gray-300 leading-10">
             インフラエンジニアとして働く中で、
             システムの機能だけでなく
             「どのように見せるか」

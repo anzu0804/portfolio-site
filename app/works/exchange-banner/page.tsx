@@ -1,28 +1,45 @@
 import Image from "next/image";
 import Link from "next/link";
+import { pageMetadata, siteName } from "../../site-metadata";
+
+export const metadata = pageMetadata(
+  `Webデザイナー交流会バナー | ${siteName}`,
+  "女性Webデザイナー向け交流会の告知バナー制作事例。PhotoshopとFigmaを使ったデザインの意図や、参加につなげる情報設計を紹介します。",
+  "/works/exchange-banner",
+  {
+    url: "/images/exchange-banner.jpg",
+    width: 1280,
+    height: 670,
+    alt: "女性Webデザイナー向け交流会の告知バナー",
+  },
+);
 
 export default function ExchangeBannerPage() {
   return (
-    <main className="bg-[#F7F4F2] min-h-screen px-16 py-24">
+    <main className="bg-[#F7F4F2] text-[#171717] min-h-screen px-6 py-12 md:px-16 md:py-24">
       <div className="max-w-5xl mx-auto">
-        <Link href="/" className="text-[#9A7654]">
-          ← TOPへ戻る
+        <Link href="/#works" className="text-[#7A5A3A]">
+          ← 制作実績へ戻る
         </Link>
 
-        <p className="text-[#C8B299] tracking-[0.3em] text-sm mt-16 mb-4">
+        <p className="text-[#7A5A3A] tracking-[0.3em] text-sm mt-16 mb-4">
           WORKS
         </p>
 
-        <h1 className="text-6xl mb-10">
+        <h1 className="text-4xl leading-tight sm:text-6xl mb-10">
           Webデザイナー交流会バナー
         </h1>
 
-        <div className="relative w-full h-[520px] bg-white mb-16">
+        <div className="w-full max-w-[994px] mb-16">
           <Image
             src="/images/exchange-banner.jpg"
-            alt="Webデザイナー交流会バナー"
-            fill
-            className="object-contain"
+            alt="淡いグリーンと人物写真を使った女性Webデザイナー向け交流会の告知バナー"
+            width={1280}
+            height={670}
+            sizes="(min-width: 1152px) 994px, (min-width: 768px) calc(100vw - 128px), calc(100vw - 48px)"
+            loading="eager"
+            fetchPriority="high"
+            className="h-auto w-full"
           />
         </div>
 

@@ -17,23 +17,23 @@ export default function Skills() {
   return (
     <section 
             id="skills"
-            className="bg-[#9B7957] text-white py-32">
+            className="bg-[#6F5039] text-white py-32">
                 
-      <div className="max-w-7xl mx-auto px-16">
-        <p className="tracking-[0.3em] text-sm mb-4 opacity-70">
+      <div className="max-w-7xl mx-auto px-6 md:px-16">
+        <p className="tracking-[0.3em] text-sm mb-4">
           SKILLS
         </p>
 
-        <h2 className="text-6xl mb-20">
+        <h2 className="text-4xl sm:text-6xl mb-20">
           スキル・ツール
         </h2>
 
-        <div className="grid md:grid-cols-3 gap-12">
+        <div className="grid lg:grid-cols-3 gap-12">
           {skillGroups.map((group) => (
             <div key={group.title}>
-              <p className="text-sm tracking-[0.2em] opacity-70 mb-8">
+              <h3 className="text-sm tracking-[0.2em] mb-8">
                 {group.title}
-              </p>
+              </h3>
 
               <div className="space-y-6">
                 {group.skills.map((skill) => (

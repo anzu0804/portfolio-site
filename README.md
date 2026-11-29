@@ -34,3 +34,17 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## お問い合わせフォーム
+
+フォームは `/api/contact` に送信し、サーバーから [Resend](https://resend.com/docs/api-reference/emails/send-email) で問い合わせメールを送ります。ローカルで実際に送信を確認するには、以下を `.env.local` に設定し、開発サーバーを再起動してください。
+
+| 環境変数 | 設定する値 |
+| --- | --- |
+| `RESEND_API_KEY` | Resend の送信権限を持つ API キー |
+| `CONTACT_FROM_EMAIL` | Resend で認証済みのドメインの送信元アドレス |
+| `CONTACT_TO_EMAIL` | 問い合わせを受け取るメールアドレス |
+
+これらはサーバー専用です。`NEXT_PUBLIC_` を付けず、`.env.local` やキーをコミットしないでください。設定が揃うまではフォームは利用不可と表示します。
+
+ローカルのフォームからテストメッセージを送信し、受信箱で本文と返信先を確認してください。画面の受付表示は Resend が送信リクエストを受理したことを示します。

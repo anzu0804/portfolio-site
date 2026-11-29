@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { siteUrl } from "./site-metadata";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,8 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ANZU Portfolio",
-  description: "Webデザイナー ANZU のポートフォリオサイト",
+  metadataBase: new URL(siteUrl),
 };
 
 export default function RootLayout({
