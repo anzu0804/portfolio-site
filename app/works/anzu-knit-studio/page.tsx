@@ -53,6 +53,8 @@ export default function AnzuKnitStudioPage() {
         alt="ANZU KNIT STUDIOのPC版LPデザイン全体"
         width={1440}
         height={3000}
+        loading="eager"
+        fetchPriority="high"
         sizes="(min-width: 1152px) 661px, (min-width: 768px) calc((100vw - 160px) * 0.667), calc(100vw - 48px)"
         className="h-auto w-full rounded-lg border border-[#E8DED4]"
       />
