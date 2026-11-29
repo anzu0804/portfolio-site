@@ -148,9 +148,9 @@ export default function Works() {
           href="/works/night-cafe-instagram"
           className="block overflow-hidden rounded-xl border border-[#E8DED4] bg-white text-[#171717] transition duration-300 hover:-translate-y-2 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4"
         >
-          <div className="relative h-64 bg-[#201a15]">
+          <div className="relative h-64 bg-[#F7F4F2]">
             <Image
-              src="/images/thumbnail-night-cafe.webp"
+              src="/images/thumbnail-night-cafe-works.webp"
               alt=""
               loading="eager"
               fill
