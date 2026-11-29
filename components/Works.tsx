@@ -165,6 +165,34 @@ export default function Works() {
           </div>
         </Link>
 
+        <Link
+          href="/works/salon-nail"
+          className="block overflow-hidden rounded-xl border border-[#E8DED4] bg-white text-[#171717] transition duration-300 hover:-translate-y-2 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4"
+        >
+          <div className="relative h-64 bg-[#F7F4F2]">
+            <Image src="/images/salon-nail.webp" alt="" fill sizes="205px" className="object-contain" />
+          </div>
+          <div className="p-6">
+            <p className="mb-2 text-xs text-[#7A5A3A]">バナーデザイン・自主制作</p>
+            <h3 className="mb-4 text-2xl">ネイルサロン Instagramバナー</h3>
+            <p className="leading-7 text-gray-600">架空のネイルサロンの季節キャンペーンを想定したInstagram投稿バナー。</p>
+          </div>
+        </Link>
+
+        <Link
+          href="/works/salon-lash"
+          className="block overflow-hidden rounded-xl border border-[#E8DED4] bg-white text-[#171717] transition duration-300 hover:-translate-y-2 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4"
+        >
+          <div className="relative h-64 bg-[#F7F4F2]">
+            <Image src="/images/salon-lash.webp" alt="" fill sizes="205px" className="object-contain" />
+          </div>
+          <div className="p-6">
+            <p className="mb-2 text-xs text-[#7A5A3A]">バナーデザイン・自主制作</p>
+            <h3 className="mb-4 text-2xl">まつ毛サロン Instagramバナー</h3>
+            <p className="leading-7 text-gray-600">架空のまつ毛サロンの新メニューを想定したInstagram投稿バナー。</p>
+          </div>
+        </Link>
+
       </div>
     </section>
 
