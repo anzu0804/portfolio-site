@@ -1,5 +1,5 @@
 
-import Link from "next/link";
+import WorkDetail from "../../../components/WorkDetail";
 import Image from "next/image";
 
 import { pageMetadata, siteName } from "../../site-metadata";
@@ -18,24 +18,7 @@ export const metadata = pageMetadata(
 
 export default function AnzuKnitStudioPage() {
   return (
-    <main className="min-h-screen bg-[#F7F4F2] text-[#171717] px-6 py-16 md:px-16 md:py-24">
-      <div className="mx-auto max-w-5xl">
-        <Link href="/#works" className="text-[#7A5A3A] hover:underline">
-          ← 制作実績へ戻る
-        </Link>
-
-        <p className="mt-12 mb-4 text-sm tracking-[0.3em] text-[#7A5A3A]">
-          WORKS
-        </p>
-
-        <h1 className="mb-6 text-3xl md:text-5xl">
-          ANZU KNIT STUDIO
-        </h1>
-
-        <p className="mb-12 text-gray-600">
-          猫用品ショップのLPデザイン｜自主制作
-        </p>
-
+    <WorkDetail title="ANZU KNIT STUDIO" category="架空の猫用品ブランドの自主制作" tools="Figma" imageCredit="商品写真はAI生成画像">
 <section className="mb-20">
   <h2 className="mb-6 text-2xl text-[#554338]">
     完成デザイン
@@ -126,24 +109,16 @@ export default function AnzuKnitStudioPage() {
 
   <div>
     <h2 className="mb-4 text-2xl text-[#554338]">
-      担当範囲・使用ツール
+      担当範囲
     </h2>
     <p>
       担当範囲：ブランド企画 / LP構成 /
       ワイヤーフレーム / PC・スマホデザイン
     </p>
-    <p>
-      使用ツール：Figma / AI画像生成
-    </p>
-    <p className="mt-3 text-sm text-gray-600">
-      ※ 架空ブランドの自主制作です。
-      商品写真にはAI生成画像を使用しています。
-    </p>
   </div>
 
 </section>
 
-      </div>
-    </main>
+    </WorkDetail>
   );
 }

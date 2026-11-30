@@ -1,4 +1,4 @@
-import Link from "next/link";
+import WorkDetail from "../../../components/WorkDetail";
 import { pageMetadata, siteName, siteUrl } from "../../site-metadata";
 
 export const metadata = pageMetadata(
@@ -9,18 +9,7 @@ export const metadata = pageMetadata(
 
 export default function PortfolioSitePage() {
   return (
-    <main className="bg-[#F7F4F2] text-[#171717] min-h-screen px-6 py-12 md:px-16 md:py-24">
-      <div className="max-w-5xl mx-auto">
-        <Link href="/#works" className="text-[#7A5A3A]">
-          ← 制作実績へ戻る
-        </Link>
-
-        <p className="text-[#7A5A3A] tracking-[0.3em] text-sm mt-16 mb-4">
-          WORKS
-        </p>
-
-        <h1 className="text-4xl leading-tight sm:text-6xl mb-10">ANZU Portfolio Site</h1>
-
+    <WorkDetail title="ANZU Portfolio Site" category="自身のポートフォリオサイト制作" tools="Next.js / TypeScript / Tailwind CSS / GitHub / Vercel">
         <div className="bg-white p-6 sm:p-12 mb-16">
           <p className="text-gray-700 leading-9">
             Webデザイン学習の成果と、インフラエンジニアとしての経験を伝えるために制作したポートフォリオサイトです。
@@ -55,10 +44,6 @@ export default function PortfolioSitePage() {
             </p>
           </div>
 
-          <div>
-            <h2 className="text-2xl text-[#7A5A3A] mb-4">使用技術</h2>
-            <p>Next.js / TypeScript / Tailwind CSS / GitHub / Vercel</p>
-          </div>
 
           <div>
             <h2 className="text-2xl text-[#7A5A3A] mb-4">担当範囲</h2>
@@ -94,7 +79,6 @@ export default function PortfolioSitePage() {
             </a>
           </div>
         </section>
-      </div>
-    </main>
+    </WorkDetail>
   );
 }

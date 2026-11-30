@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import WorkDetail from "../../../components/WorkDetail";
 import { pageMetadata, siteName } from "../../site-metadata";
 
 export const metadata = pageMetadata(
@@ -16,20 +16,7 @@ export const metadata = pageMetadata(
 
 export default function ExchangeBannerPage() {
   return (
-    <main className="bg-[#F7F4F2] text-[#171717] min-h-screen px-6 py-12 md:px-16 md:py-24">
-      <div className="max-w-5xl mx-auto">
-        <Link href="/#works" className="text-[#7A5A3A]">
-          ← 制作実績へ戻る
-        </Link>
-
-        <p className="text-[#7A5A3A] tracking-[0.3em] text-sm mt-16 mb-4">
-          WORKS
-        </p>
-
-        <h1 className="text-4xl leading-tight sm:text-6xl mb-10">
-          Webデザイナー交流会バナー
-        </h1>
-
+    <WorkDetail title="Webデザイナー交流会バナー" category="Webデザインスクールの課題" tools="Photoshop">
         <div className="w-full max-w-[994px] mb-16">
           <Image
             src="/images/exchange-banner.jpg"
@@ -92,10 +79,6 @@ export default function ExchangeBannerPage() {
 </div>
 
 
-          <div>
-            <h2 className="text-2xl text-[#7A5A3A] mb-4">使用ツール</h2>
-            <p>Photoshop</p>
-          </div>
 
 
 <div>
@@ -178,7 +161,6 @@ export default function ExchangeBannerPage() {
           </div>
 
         </section>
-      </div>
-    </main>
+    </WorkDetail>
   );
 }

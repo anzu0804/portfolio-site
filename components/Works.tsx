@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function Works() {
   return (
     <section
-      id="works"
+      aria-labelledby="works"
       className="max-w-7xl mx-auto px-6 py-32 md:px-16"
     >
 
@@ -13,7 +13,7 @@ export default function Works() {
 </p>
 
 
-      <h2 className="text-4xl sm:text-6xl mb-16">
+      <h2 id="works" tabIndex={-1} className="text-4xl sm:text-6xl mb-16">
         制作実績
       </h2>
 

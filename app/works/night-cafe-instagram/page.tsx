@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import WorkDetail from "../../../components/WorkDetail";
 import { pageMetadata, siteName } from "../../site-metadata";
 
 const title = "夜カフェ Instagram投稿バナー";
@@ -19,15 +19,7 @@ export const metadata = pageMetadata(
 
 export default function NightCafeInstagramPage() {
   return (
-    <main className="min-h-screen bg-[#F7F4F2] px-6 py-12 text-[#171717] md:px-16 md:py-24">
-      <div className="mx-auto max-w-5xl">
-        <Link href="/#works" className="inline-flex min-h-11 items-center text-[#7A5A3A] hover:underline focus-visible:underline">
-          ← 制作実績へ戻る
-        </Link>
-
-        <p className="mb-4 mt-12 text-sm tracking-[0.3em] text-[#7A5A3A]">WORKS</p>
-        <h1 className="mb-8 text-3xl leading-tight sm:text-5xl">{title}</h1>
-
+    <WorkDetail title={title} category="クラウドワークスのテスト制作">
         <figure className="mb-12 max-w-[640px]">
           <Image
             src={banner.url}
@@ -49,10 +41,6 @@ export default function NightCafeInstagramPage() {
             <p>仕事帰りに立ち寄りたくなる夜カフェをテーマに、Instagram投稿の1枚目に使う正方形のバナーを制作しました。</p>
             <dl className="mt-4">
               <div className="flex flex-wrap gap-x-4">
-                <dt className="font-semibold">制作区分</dt>
-                <dd>クラウドワークスのテスト制作</dd>
-              </div>
-              <div className="flex flex-wrap gap-x-4">
                 <dt className="font-semibold">サイズ</dt>
                 <dd>1080×1080px</dd>
               </div>
@@ -72,7 +60,6 @@ export default function NightCafeInstagramPage() {
             </ul>
           </section>
         </div>
-      </div>
-    </main>
+    </WorkDetail>
   );
 }
